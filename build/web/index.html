@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login or Register</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 400px;
+            width: 100%;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h2 {
+            color: #333333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666666;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: calc(100% - 24px);
+            padding: 12px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .form-group input[type="submit"],
+        .form-group input[type="button"] {
+            width: 100%;
+            padding: 12px;
+            cursor: pointer;
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .form-group input[type="submit"]:hover,
+        .form-group input[type="button"]:hover {
+            background-color: #4cae4c;
+        }
+        .form-group input[type="button"] {
+            background-color: #337ab7;
+            margin-top: 10px;
+        }
+        .form-group input[type="button"]:hover {
+            background-color: #286090;
+        }
+        .error-message {
+            color: #ff0000;
+            display: none;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+                border-radius: 5px;
+            }
+            .form-group input {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Login or Register to BookStore</h2>
+        <form id="loginForm" onsubmit="return submitLogin();">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Login">
+                <input type="button" value="Register" onclick="location.href='register.html';">
+            </div>
+            <div id="error-message" class="error-message">Invalid username or password.</div>
+        </form>
+    </div>
+
+    <script>
+    
+        function submitLogin() {
+            var username = document.getElementById('username').value;
+            var password = document.getElementById('password').value;
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'LoginServlet', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    var response = xhr.responseText;
+                    document.getElementById('error-message').style.display = response === 'success' ? 'none' : 'block';
+                    if (response === 'success') {
+                        window.location = 'home.html';
+                    }
+                }
+            };
+            var formData = 'username=' + encodeURIComponent(username) + '&password=' + encodeURIComponent(password);
+            xhr.send(formData);
+            return false; // Prevent the default form submission
+        }
+        document.getElementById('loginForm').addEventListener('submit', submitLogin);
+    </script>
+</body>
+</html>

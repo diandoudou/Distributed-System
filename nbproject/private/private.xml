@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/RechargeServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/web/buyConfirmation.html</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/LogoutServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/PurchasedBooksDAO.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/LoginServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/web/home.html</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/web/borrowConfirmation.html</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/BookListServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/BookDAO.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/web/error.html</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/DatabaseConnection.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/BackupServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/UserBorrowedBooksServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/UserReturnedBooksServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/web/WEB-INF/web.xml</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/BorrowedBooksDAO.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/BuyBookServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/BookBorrowRecord.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/Book.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/UserDAO.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/ProfileServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/RegisterServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/UserPurchasedBooksServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/ChangePasswordServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/web/recharge.html</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/EventCalendarServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/web/index.html</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/ReturnBookServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/MySQLBackupUtil.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/EncryptorAES.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/web/changePassword.html</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/ReturnedBooksDAO.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/web/ReturnBookConfirmation.html</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/web/register.html</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/web/profileAndBorrowed.html</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/BookPurchaseRecord.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/User.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/BorrowBookServlet.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/BookReturnRecord.java</file>
+            <file>file:/E:/ide/workspace/BookStoreWeb/src/java/DeleteAllReturnedBooksServlet.java</file>
+        </group>
+    </open-files>
+</project-private>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile and Borrowed/Purchased/Returned Books</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.10.2/fullcalendar.min.js"></script> 
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            padding: 20px;
+            background-color: #fff;    
+            overflow: hidden;
+        }
+        .profile-other{
+            max-width: 1000px;
+            margin-left:300px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        h1 {     
+            font-size: 70px;
+            font-family: 'Calisto MT';
+            color: #333;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        h2 {
+            font-size: 35px;
+            font-family: 'Calisto MT';
+            color: #333;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .profile-info {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fafafa;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center; 
+        }
+        .book {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fafafa;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .book h3 {
+            margin: 0;
+            font-size: 20px;
+            color: #333;
+        }
+        .book p {
+            margin: 8px 0;
+            color: #666;
+        }
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            background-color: #4CAF50;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            outline: none;
+            margin-top: 10px;
+            font-family: 'Calisto MT';
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button:active {
+            transform: translateY(2px);
+        }
+        .return-home-button {
+            background-color: #007BFF;
+            margin-left: 10px;
+            background-color: #00a1c9; 
+            border: 2px solid #d9534f; 
+        }
+        .return-home-button:hover {
+            background-color: #0056b3;
+            font-size: 18px;    
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .table th, .table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .table th {
+            background-color: #f2f2f2;
+        }
+        .user-info{
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .user-avatar {
+            width: 50px; 
+            height: auto; 
+            border-radius: 50%;
+            margin-right: 10px; 
+        }
+        .container {
+         display: flex;
+         flex-direction: row; 
+         justify-content: space-between; 
+         padding: 0;
+         background-color:  #f5f5f5; 
+       }
+        .sidebar {
+            width: 40%; 
+            padding: 10px;
+            display: flex; 
+            flex-direction: column; 
+            align-items: stretch;
+            flex-grow: 1;
+        }
+       .content {
+            width: 60%;
+            padding: 10px;
+            display: flex; 
+            flex-direction: column; 
+            align-items: stretch; 
+            flex-grow: 1;
+        }
+        .change-password-button {
+            margin-left: 20px; 
+            font-size: 15px;
+            background-color: #00a1c9; 
+            border: 2px solid #fff;
+            transition: font-size 0.1s;
+            font-family: 'Calisto MT', sans-serif;
+        }
+        .change-password-button:hover {
+            background-color: #c9302c; 
+            font-size: 18px; 
+        }
+        .profile-title {
+            background-color: #00a1c9; 
+            padding: 15px;                        
+        }
+        .profile-info{
+            background-color: #00a1c9; 
+            border: none;
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+            background-color: #00a1c9; 
+            padding: 20px; 
+            border-radius: 8px; 
+            overflow: hidden; 
+        }
+        .profile-info p {
+            margin: 8px ; 
+    
+        }
+        .profile-info p strong {
+            margin-right: 10px; 
+        }
+        .button-group button {
+            margin-left: 20px; 
+            font-size: 15px;
+            background-color: #00a1c9; 
+            background-color: #00a1c9; 
+            border: 2px solid #d9534f; 
+            transition: font-size 0.1s;
+            font-family: 'Calisto MT', sans-serif;
+        }
+        .button-groupL button {
+            margin-left: 20px; 
+            font-size: 15px;
+            background-color: #00a1c9; 
+            border: 2px solid #fff;
+            transition: font-size 0.1s;
+            font-family: 'Calisto MT', sans-serif;
+        }
+         .button-groupL button:hover {
+            background-color: #0088a6; 
+            font-size: 18px; 
+         }
+         .book-item {
+            width: 100%;
+            margin: 10px; 
+            border: 1px solid #ddd;   
+            padding: 10px; 
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px; 
+            box-sizing: border-box;
+        }
+        .book-data{
+            font-weight: bold; 
+        }
+        .book-items {
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+            background-color: #f9f9f9; 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px; 
+            margin-bottom: 20px; 
+        }
+
+        .borrowedBooks {
+            width: 100%; 
+            text-align: center; 
+        }
+        #wrapper {
+           width: 45%;
+           margin: 20px auto;
+           border: 1px solid #e0e0e0;
+           border-radius: 8px;
+           box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+           overflow: hidden;
+           font-family: 'Calisto MT', sans-serif;
+         }
+         #header {
+           background-color: #4A90E2;
+           color: white;
+           padding: 20px;
+           text-align: center;
+           font-size: 24px;
+           font-weight: bold;
+           border-top-left-radius: 8px;
+           border-top-right-radius: 8px;
+         }
+         #calendar {
+           background-color: #E0F7FA;
+         }
+         .fc-toolbar {
+           background-color: #E0F7FA;
+           border-bottom: 1px solid #e0e0e0;
+           padding: 10px 0;
+         }
+         .fc-toolbar h2 {
+           font-size: 18px;
+           color: #4A90E2;
+           margin-top: 8px;
+         }
+         .fc-toolbar .fc-button {
+           background: #4A90E2;
+           border-color: #4A90E2;
+           color: white;
+           text-transform: uppercase;
+           border-radius: 4px;
+           padding: 5px 10px;
+           margin: 0 5px;
+           box-shadow: none;
+           border: none;
+         }
+         .fc-toolbar .fc-button:hover {
+           background: #357ebd;
+           border-color: #357ebd;
+         }
+         .fc th {
+           background-color: #4A90E2; 
+           color: #ffffff; 
+           padding: 10px;
+           border-color: #e0e0e0;
+           text-transform: uppercase; 
+         }
+         .fc td {
+           border-color: #e0e0e0;
+         }
+         .fc-event {
+           color: black; 
+         }
+
+
+
+    </style>
+</head>
+<body>        
+        <div class="profile-title">
+            <h1>Profile Information</h1>
+            <div class="profile-info">
+                <div class="user-info">
+                    <img src="images/User.jpg" alt="User Avatar" class="user-avatar" />
+                    <p><strong>UserID:</strong> <span id="userID"></span></p>
+                    <p><strong>Balance:</strong> <span id="balance"></span></p>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="change-password-button" onclick="window.location.href='changePassword.html'">Change Password</button>
+                    <button type="button" class="change-password-button" onclick="window.location.href='recharge.html'">Balance Recharge</button>
+                    <button class="return-home-button" onclick="goToHome()">Return to Home</button>
+                </div> 
+            </div>         
+        </div>
+        <div id="wrapper">
+            <div id="header">My Event Calendar</div>
+            <div id='calendar'></div>
+        </div>
+        <div class="container">
+            <div class="sidebar">
+                <div class="profile-other">
+                <div class="book-item">
+                <h2>Borrowed Books</h2>
+            <div class="book-items">
+            <div class="borrowedBooks" id="borrowedBooks">
+                </div>
+                </div>
+                </div>
+                </div>           
+        </div>
+        <div class="content">         
+                <div class="profile-other">
+                <div class="book-item">
+                <h2>Purchased Books</h2>
+                <div class="book-items">
+                <div id="purchasedBooks">
+                </div>
+                </div>
+                </div>           
+            <div class="book-item">
+            <h2>Returned Books</h2>           
+            <div class="book-items">
+            <table class="table" id="returnedBooks">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Borrow Date</th>
+                        <th>Return Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>  
+            </div>
+            <div class="button-groupL">
+            <button type="button" onclick="clearReturnedBooks()">Delete All Returned Records</button>
+            </div>
+            </div>      
+        </div>          
+            </div>
+        </div>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('ProfileServlet')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok.');
+                    }
+                    return response.json();
+                })
+                .then(profile => {
+                    document.getElementById('userID').textContent = profile.id;
+            document.getElementById('balance').textContent = profile.balance;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('profileInfo').innerHTML = '<p>Failed to load profile information.</p>';
+                });
+            fetchBorrowedBooks();
+            fetchPurchasedBooks();
+            fetchReturnedBooks();
+        });
+        function fetchBorrowedBooks() {
+            fetch('UserBorrowedBooksServlet')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                    } else {
+                        const booksContainer = document.getElementById('borrowedBooks');
+                        let booksHtml = '';
+
+                        data.forEach(book => {
+                            booksHtml += `
+                                <div class="book">
+                                    <h3>${book.Title}</h3>
+                                    <p>Borrow Date: ${book.BorrowDate}</p>
+                                    <p>Return Date: ${book.ReturnDate}</p>
+                                    <button type="button" onclick="confirmReturnBook('${book.BookID}', '${encodeURIComponent(book.Title)}')">Return Book</button>
+                                </div>
+                            `;
+                        });
+                        booksContainer.innerHTML = booksHtml;
+                    }
+                })
+                .catch(error => console.error('Error fetching data:', error));
+        }
+        function fetchPurchasedBooks() {
+            fetch('UserPurchasedBooksServlet')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                    } else {
+                        const booksContainer = document.getElementById('purchasedBooks');
+                        let booksHtml = '';
+                        data.forEach(book => {
+                            booksHtml += `
+                                <div class="book">
+                                    <h3>Order Number: ${book.PurchaseID}</h3>
+                                    <p>Book ID: ${book.BookID}</p>
+                                    <p>Title: ${book.Title}</p>
+                                    <p>Purchase Date: ${book.PurchaseDate}</p>                           
+                                <div class="book-data">
+                                    <p>Shipping Address: ${book.ShippingAddress}</p>
+                                    <p>Phone number: ${book.PhoneNumber}</p>
+                                </div>
+                                </div>
+                            `;
+                        });
+                        booksContainer.innerHTML = booksHtml;
+                    }
+                })
+                .catch(error => console.error('Error fetching data:', error));
+        }
+        function fetchReturnedBooks() {
+            fetch('UserReturnedBooksServlet')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                    } else {
+                        const booksContainer = document.getElementById('returnedBooks').getElementsByTagName('tbody')[0];
+                        let rowsHtml = '';
+                        data.forEach(book => {
+                            rowsHtml += `
+                                <tr>
+                                    <td>${book.Title}</td>
+                                    <td>${book.BorrowDate}</td>
+                                    <td>${book.ReturnDate}</td>
+                                </tr>
+                            `;
+                        });
+                        booksContainer.innerHTML = rowsHtml;
+                    }
+                })
+                .catch(error => console.error('Error fetching data:', error));
+        }
+        function confirmReturnBook(bookID, bookTitle) {
+            window.location.href = `ReturnBookConfirmation.html?bookID=${bookID}&title=${bookTitle}`;
+        }
+        function goToHome() {
+            window.location.href = 'home.html';
+        }
+        function clearReturnedBooks() {
+            var userID = document.getElementById('userID').textContent;
+            if (!userID) {
+                alert('User ID is not available.');
+                return;
+            }
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'DeleteAllReturnedBooksServlet', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    alert('All returned records have been deleted.');
+                    fetchReturnedBooks(); 
+                } else if (xhr.readyState == 4) {
+                    alert('Failed to delete returned records.');
+                }
+            };
+            xhr.send('userID=' + encodeURIComponent(userID));
+        }
+        $(document).ready(function() {
+          var today = moment(); // Get today's date
+          $('#calendar').fullCalendar({
+            header: {
+              left: 'prev,next today',
+              center: 'title',
+              right: 'month,agendaWeek,agendaDay'
+            },
+            defaultDate: today.format('YYYY-MM-DD'), // Set default date to today
+            editable: true,
+            eventLimit: true, // allow "more" link when too many events
+            events: function(start, end, timezone, callback) { // Fetch events from your servlet
+              $.ajax({
+                url: 'EventCalendarServlet', // The URL to your servlet
+                dataType: 'json',
+                async: true,
+                success: function(response) {
+                  var events = [];
+                  if (response.error) {
+                    alert(response.error);
+                  } else {
+                    $.each(response, function(index, event) {
+                      var color = '';
+                      if (event.type === 'Borrow') {
+                        color = '#FFC0CB'; // Pink for Borrow
+                      } else if (event.type === 'Purchase') {
+                        color = '#90EE90'; // Light Green for Purchase
+                      } else if (event.type === 'Return') {
+                        color = '#ADD8E6'; // Light Blue for Return
+                      }
+                      events.push({
+                        title: event.type,
+                        start: event.date,
+                        color: color
+                      });
+                    });
+                  }
+                  callback(events);
+                },
+                error: function() {
+                  callback(null, 'Error loading events');
+                }
+              });
+            },
+            eventRender: function(event, element) {
+              element.attr('title', event.description);
+            }
+          });
+        });
+</script>
+</body>
+</html>

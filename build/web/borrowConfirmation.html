@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Borrow Confirmation</title>
+    <style>
+        /* Global styles for the document */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+        /* Styles for the container holding the form */
+        .container {
+            max-width: 400px;
+            width: 100%;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        /* Styles for the heading */
+        h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        /* Styles for the paragraphs */
+        p {
+            color: #666;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+        /* Styles for the span within paragraphs to bold the book ID and title */
+        p span {
+            font-weight: bold;
+        }
+        /* Styles for the form */
+        form {
+            margin-top: 20px;
+        }
+        /* Styles for the submit button */
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            background-color: #5cb85c;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        /* Styles for the button on hover */
+        button:hover {
+            background-color: #4cae4c;
+        }
+        /* Styles for the secondary button (No) */
+        button.secondary {
+            background-color: #d9534f;
+        }
+        /* Styles for the secondary button on hover */
+        button.secondary:hover {
+            background-color: #c9302c;
+        }
+        /* Styles for the profile information section */
+        .profileInfo {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        /* Styles for the alert message */
+        .alert {
+            padding: 10px;
+            background-color: #f8d7da;
+            color: #721c24;
+            margin-top: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Confirm Subscription</h2>
+        <p>Are you sure you want to subscribe the book?</p>
+        <p>BookID: <span id="bookID"></span></p>
+        <p>BookName: <span id="bookTitle"></span></p>
+        <p>You need to pay: <span id="bookBorrowPrice"></span></p>
+        <div id="alert" class="alert">Insufficient balance. Please top up your account.</div>
+        <form id="borrowForm">
+            <input type="hidden" name="bookID" id="bookIDInput">
+            <input type="hidden" name="userID" id="userIDInput">
+            <input type="hidden" name="userBalance" id="userBalanceInput">
+            <input type="hidden" name="bookBorrowPrice" id="bookBorrowPriceInput">
+            <input type="hidden" name="confirm" value="yes">
+            <button type="submit">Yes</button>
+        </form>
+        <form action="home.html" method="get">
+            <button type="submit" class="secondary">No</button>
+        </form>
+        <div id="profileInfo" class="profileInfo"></div>
+    </div>
+
+    <script>
+        // Script to handle the borrow confirmation process
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get book information from the URL parameters
+            const params = new URLSearchParams(window.location.search);
+            const bookID = params.get('bookID');
+            const bookTitle = params.get('title');
+            const bookBorrowPrice = parseFloat(params.get('borrowPrice')).toFixed(2); // Format the borrow price to two decimal places
+
+            // Populate the book information in the page
+            document.getElementById('bookID').textContent = bookID;
+            document.getElementById('bookTitle').textContent = decodeURIComponent(bookTitle);
+            document.getElementById('bookIDInput').value = bookID;
+            document.getElementById('bookBorrowPrice').textContent = `$${bookBorrowPrice}`; // Display the formatted borrow price
+            document.getElementById('bookBorrowPriceInput').value = bookBorrowPrice;
+
+            // Fetch user profile information
+            fetch('ProfileServlet')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok.');
+                    }
+                    return response.json();
+                })
+                .then(profile => {
+                    const profileInfoElement = document.getElementById('profileInfo');
+                    document.getElementById('userBalanceInput').value = profile.balance;
+                    document.getElementById('userIDInput').value = profile.id;
+                    profileInfoElement.innerHTML = `
+                        <strong>UserID:</strong> ${profile.id}, 
+                        <strong>Balance:</strong> ${profile.balance}
+                    `;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    const profileInfoElement = document.getElementById('profileInfo');
+                    profileInfoElement.innerHTML = '<p>Failed to load profile information.</p>';
+                });
+
+            // Handle form submission
+            document.getElementById('borrowForm').addEventListener('submit', function(event) {
+                event.preventDefault();
+                const formData = new FormData(this);
+                fetch('BorrowBookServlet', {
+                    method: 'POST',
+                    body: new URLSearchParams(formData)
+                })
+                .then(response => {
+                    if (response.ok) {
+                        return response.json();
+                    }
+                    throw new Error('Network response was not ok.');
+                })
+                .then(data => {
+                    if (data.error) {
+                        document.getElementById('alert').style.display = 'block'; // Show alert if there is an error
+                    } else {
+                        window.location.href = 'home.html'; // Redirect to home page if successful
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('alert').style.display = 'block'; // Show alert for any network errors
+                });
+            });
+        });
+    </script>
+</body>
+</html>

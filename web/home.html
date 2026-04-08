@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>
+     <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .color-box {
+            background-color: #00a1c9; 
+            padding: 20px; 
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 35px;
+        }
+        h1 {
+            color: #333;
+            margin: 0 0 10px 0;
+            font-family: 'Calisto MT';
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            max-width: 1500px;
+            margin: 40px auto;
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: space-between; 
+        }
+        li {
+            flex: 0 0 48%;   
+            margin-bottom: 20px; 
+            background: #f9f9f9; 
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px;
+            justify-content: space-between;
+        }
+        li:hover {
+            background-color: #e6e6e6;
+        }      
+        .book {
+            display: flex; 
+            margin-bottom: 20px; 
+            background: #f9f9f9;
+            padding: 10px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px;
+            overflow: hidden;  
+        }
+        .book-title {
+            margin: 0;
+            font-size: 20px;
+            flex-grow: 1;
+        }       
+        .book-author {
+            margin: 0;
+            font-size: 16px;
+            color: #555;
+        }      
+        .book-info {
+            margin-left: 20px;
+            flex: 0 0 30%;   
+            padding-left: 5px; 
+        }
+        .description-box {
+            border: 1px solid #ddd; 
+            padding: 10px; 
+            margin-bottom: 20px; 
+            background-color: #f9f9f9; 
+            border-radius: 5px; 
+        }
+        .book-description{
+            font-size: 20px;
+        }
+        button {
+            cursor: pointer;
+            padding: 8px 16px;
+            margin-top: 10px;
+            background-color: #5cb85c;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            outline: none;
+            font-family: 'Calisto MT';
+        }
+        button:hover {
+            background-color: #4cae4c;
+        }
+        .logout-button {
+            background-color: #d9534f;
+        }
+        .logout-button:hover {
+            background-color: #c9302c;
+        }
+        .profile-box {
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #00a1c9; 
+            border: none;
+            display: flex;
+            align-items: center; 
+        }
+        .profile-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        } 
+        .book-image {
+            margin-right: 15px;
+            width: 135px; 
+            height: 200px; 
+            border-radius: 8px;
+            border: 2px solid #000; 
+            overflow: hidden; 
+        }
+        .book-image img {
+            width: 100%; 
+            height: auto; 
+            display: block; 
+        }
+        .button-group {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;     
+            outline: none; 
+            font-family: 'Calisto MT';
+        }
+        .button-group button {
+            margin: 0 10px;
+            font-size: 25px;
+            background-color: #00a1c9; 
+            border: none;
+            transition: font-size 0.1s; 
+            font-family: 'Calisto MT';
+        }
+        .button-group button:hover {
+            background-color: #0088a6; 
+            font-size: 18px; 
+         }
+         .profile-buttons button{
+            margin: 0 10px;
+            font-size: 15px;
+            background-color: #00a1c9; 
+            border: 2px solid #fff; 
+            transition: font-size 0.1s; 
+            font-family: 'Calisto MT';
+         }
+         .profile-buttons button:hover {
+            background-color: #0088a6; 
+            font-size: 18px; 
+         }
+        .user-avatar {
+            width: 50px; 
+            height: auto;
+            border-radius: 50%; 
+            margin-right: 10px; 
+        }
+        .profile-info {
+            flex-grow: 1;
+        }
+        .search-bar {          
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px; 
+         }
+         .search-bar input[type="text"] {
+            border: none;
+            background: none;
+            flex-grow: 1;
+            outline: none;
+            font-size: 16px;
+            padding-right: 10px;
+         }
+         .search-bar input[type="text"]::placeholder {
+            color: #999;
+         }
+         .search-bar button {
+            background-color: #0088cc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 20px;
+            border-radius: 15px; 
+            margin-bottom: 5px;
+         }
+         .search-bar button:hover {
+            background-color: #0077b3;
+         }
+         .borrow-button, .buy-button {
+            cursor: pointer;
+            padding: 8px 16px; 
+            margin-top: 10px;
+            background-color: #5cb85c; 
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            outline: none;
+            width: 80px; 
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="color-box">
+            <div class="profile-box">
+                <img src="images/User.jpg" alt="User Avatar" class="user-avatar" />
+                <div class="profile-info">
+                    <strong>UserID:</strong> <span id="userID"></span>, <strong>Balance:</strong> <span id="balance"></span>
+                </div>
+                <div class="profile-buttons">
+                    <button id="viewProfile">View Profile and Borrowed Books</button>
+                    <button id="logoutButton" class="logout-button">Logout</button>
+                </div>
+            </div>
+            <header>
+                <h1>Welcome to the Book Store!</h1>           
+            </header>         
+            <div class="button-group">
+                <button id="chinaButton">Chinese</button>
+                <button id="japanButton">Japanese </button>
+                <button id="americaButton">American</button>
+                <button id="usButton">British</button>
+                <button id="franceButton">French</button>
+                <button id="germanyButton">Germany</button>
+                <button id="otherButton">Others</button>
+                <button id="allButton">All</button>
+            </div>
+            <div class="search-bar">
+                <img src="images/search.png" alt="User Avatar" class="user-avatar" />
+                <input type="text" id="searchInput" placeholder="Please enter the information you want to retrieve">
+                <div class="search-button">
+                    <button id="searchButton">Search</button>
+                </div>
+            </div>       
+        </div>       
+        <h2>Available Books:</h2>
+        <ul id="bookList">
+        </ul>
+    </div>
+<script>
+    
+       function initBackupServlet() {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', 'BackupServlet', true);
+        xhr.send();
+    }
+    window.onload = initBackupServlet; 
+    document.getElementById('searchButton').addEventListener('click', function() {
+    const searchQuery = document.getElementById('searchInput').value;
+    loadBooksBySearch(searchQuery);
+});
+function loadBooksBySearch(searchQuery) {
+    fetch(`BookListServlet?search=${encodeURIComponent(searchQuery)}`)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok.');
+            }
+            return response.json();
+        })
+        .then(books => {
+            const bookListElement = document.getElementById('bookList');
+            bookListElement.innerHTML = ''; 
+            if (books.length === 0) {
+                bookListElement.innerHTML = '<p>这本书不存在</p>';
+            } else {
+                books.slice(0, 2).forEach(book => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <div class="book">
+                        <div class="book-info">
+                            <img src="images/${book.imageFilename}" alt="${book.title}" class="book-image">
+                            <h3 class="book-title">${book.title}</h3>
+                            <p class="book-author">${book.author}</p>
+                            <p class="book-publish-date">Published on: ${book.publishDate}</p>
+                            <p class="book-price">Price: $${book.price.toFixed(2)}</p>
+                            <p class="book-borrow-price">Borrow Price: $${book.borrowPrice.toFixed(2)}</p>
+                            <button class="borrow-button">Borrow</button>
+                            <button class="buy-button">Buy</button>
+                        </div>
+                        <div class="description-box">
+                            <p class="book-description">${book.description}</p>
+                        </div>
+                    </div>
+                    `;
+                    const subscribeButton = li.querySelector('.borrow-button');
+                    subscribeButton.onclick = function() {
+                        window.location.href = `borrowConfirmation.html?bookID=${book.id}&title=${encodeURIComponent(book.title)}&price=${book.price}&borrowPrice=${book.borrowPrice}`;
+                    };
+                    const buyButton = li.querySelector('.buy-button');
+                    buyButton.onclick = function() {
+                        window.location.href = `buyConfirmation.html?bookID=${book.id}&title=${encodeURIComponent(book.title)}&price=${book.price}&borrowPrice=${book.borrowPrice}`;
+                    };
+                    bookListElement.appendChild(li);
+                });
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('bookList').innerHTML = '<p>Failed to load books.</p>';
+        });
+}
+    document.getElementById('viewProfile').addEventListener('click', function() {
+        window.location.href = 'profileAndBorrowed.html';
+    });
+
+    document.getElementById('logoutButton').addEventListener('click', function() {
+        logout();
+    });
+
+    function logout() {
+        document.cookie = "authCookie=; expires=Thu, 01 Jan 1970 00:00:01 GMT; path=/";
+        window.location.href = 'index.html';
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        fetch('ProfileServlet')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok.');
+                }
+                return response.json();
+            })
+            .then(profile => {
+                document.getElementById('userID').textContent = profile.id;
+                document.getElementById('balance').textContent = profile.balance;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('profileInfo').innerHTML = '<p>Failed to load profile information.</p>';
+            });
+        loadBooks('');
+    });
+    function loadBooks(nationality) {
+        fetch(`BookListServlet?nationality=${encodeURIComponent(nationality)}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok.');
+                }
+                return response.json();
+            })
+            .then(books => {
+                const bookListElement = document.getElementById('bookList');
+                bookListElement.innerHTML = ''; 
+                books.forEach(book => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <div class="book">
+                        <div class="book-info">
+                            <img src="images/${book.imageFilename}" alt="${book.title}" class="book-image">
+                            <h3 class="book-title">${book.title}</h3>
+                            <p class="book-author">${book.author}</p>
+                            <p class="book-publish-date">Published on: ${book.publishDate}</p>
+                            <p class="book-price">Price: $${book.price.toFixed(2)}</p>
+                            <p class="book-borrow-price">Borrow Price: $${book.borrowPrice.toFixed(2)}</p>
+                            <button class="borrow-button">Borrow</button>
+                            <button class="buy-button">Buy</button>
+                        </div>
+                       <div class="description-box">
+                                <p class="book-description">${book.description}</p>
+                            </div>
+                    `;
+                    const subscribeButton = li.querySelector('.borrow-button');
+                    subscribeButton.onclick = function() {
+                        window.location.href = `borrowConfirmation.html?bookID=${book.id}&title=${encodeURIComponent(book.title)}&price=${book.price}&borrowPrice=${book.borrowPrice}`;
+                    };
+                    const buyButton = li.querySelector('.buy-button');
+                    buyButton.onclick = function() {
+                        window.location.href = `buyConfirmation.html?bookID=${book.id}&title=${encodeURIComponent(book.title)}&price=${book.price}&borrowPrice=${book.borrowPrice}`;
+                    };
+                    bookListElement.appendChild(li);
+                });
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('bookList').innerHTML = '<p>Failed to load books.</p>';
+            });
+    }
+
+    document.getElementById('chinaButton').addEventListener('click', function() {
+        loadBooks('China');
+    });
+    document.getElementById('japanButton').addEventListener('click', function() {
+        loadBooks('Japan');
+    });
+    
+    document.getElementById('americaButton').addEventListener('click', function() {
+        loadBooks('American');
+    });
+    document.getElementById('usButton').addEventListener('click', function() {
+        loadBooks('British');
+    });
+    document.getElementById('franceButton').addEventListener('click', function() {
+        loadBooks('France');
+    });
+    document.getElementById('germanyButton').addEventListener('click', function() {
+        loadBooks('Germany');
+    });
+    
+    document.getElementById('otherButton').addEventListener('click', function() {
+        loadBooks('Others');
+    });
+    document.getElementById('allButton').addEventListener('click', function() {
+        loadBooks('');
+    });
+    
+    
+</script>
+</body>
+</html>
